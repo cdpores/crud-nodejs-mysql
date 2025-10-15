@@ -1,0 +1,56 @@
+<%- include('partials/_header') %>
+
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-md-7">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th colspan="2">Action</th>
+                </thead>
+                <tbody>
+                    <% if (data && data.length > 0) { %> 
+                        <% for (let i = 0; i < data.length; i++) { %>
+                            <tr>
+                                <td><%= data[i].id %></td>
+                                <td><%= data[i].name %></td>
+                                <td><%= data[i].address %></td>
+                                <td><%= data[i].phone %></td>
+                                <td><a href="/edit/<%= data[i].id %>" class="btn btn-warning">Edit</a></td>
+                                <td><a href="/delete/<%= data[i].id %>" class="btn btn-danger">Delete</a></td>
+                            </tr>
+                        <% } %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5" class="text-center">No hay clientes registrados</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-5">        
+            <div class="card">
+                <div class="card-body">
+                    <form action="/add" method="post">
+                        <div class="form-group mt-2">
+                            <input type="text" name="name" class="form-control" placeholder="Ingrese el nombre de su cliente">
+                        </div>
+                        <div class="form-group mt-2">
+                            <input type="text" name="address" class="form-control" placeholder="Ingrese la direccion de su cliente">
+                        </div>
+                        <div class="form-group mt-2">
+                            <input type="text" name="phone" class="form-control" placeholder="Ingrese el telefono de su cliente">
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-2">Save Customer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<%- include('partials/_footer') %>
